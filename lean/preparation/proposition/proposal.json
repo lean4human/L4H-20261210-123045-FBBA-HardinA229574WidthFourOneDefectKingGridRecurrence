@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "colourings of a rectangle with $n$ rows and four columns by colours $0,1,2,3$",
+      "id": "grid-and-colour-domain",
+      "lean_fragment": "noncomputable def hardinA229574Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter\n    (fun f : Fin n × Fin k → Fin 4 =>\n      hardinA229574OneDefect f ∧ hardinA229574RowMajor f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bonds join cells one step apart horizontally, vertically, or along either diagonal. Each unordered bond is counted once, and the rectangle has free boundaries in both directions.",
+      "id": "free-unordered-king-bonds",
+      "lean_fragment": "inductive HardinA229574Edge (n k : ℕ)\n  | horizontal (i : Fin n) (j : Fin (k - 1))\n  | vertical (i : Fin (n - 1)) (j : Fin k)\n  | diagonal (i : Fin (n - 1)) (j : Fin (k - 1))\n  | antidiagonal (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef hardinA229574Lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef hardinA229574Hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef hardinA229574FirstCell {n k : ℕ} : HardinA229574Edge n k → Fin n × Fin k\n  | .horizontal i j => (i, hardinA229574Lo j)\n  | .vertical i j => (hardinA229574Lo i, j)\n  | .diagonal i j => (hardinA229574Lo i, hardinA229574Lo j)\n  | .antidiagonal i j => (hardinA229574Lo i, hardinA229574Hi j)\n\ndef hardinA229574SecondCell {n k : ℕ} : HardinA229574Edge n k → Fin n × Fin k\n  | .horizontal i j => (i, hardinA229574Hi j)\n  | .vertical i j => (hardinA229574Hi i, j)\n  | .diagonal i j => (hardinA229574Hi i, hardinA229574Hi j)\n  | .antidiagonal i j => (hardinA229574Hi i, hardinA229574Lo j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that have exactly one monochromatic bond",
+      "id": "unique-monochromatic-bond",
+      "lean_fragment": "def hardinA229574Mono {n k : ℕ} (f : Fin n × Fin k → Fin 4)\n    (e : HardinA229574Edge n k) : Prop :=\n  f (hardinA229574FirstCell e) = f (hardinA229574SecondCell e)\n\ndef hardinA229574OneDefect {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∃! e, hardinA229574Mono f e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A colour $b$ can occur only after every smaller colour has occurred. Colours may be unused, and the positions of the cells are fixed.",
+      "id": "row-major-first-occurrences",
+      "lean_fragment": "/-- Each smaller colour occurs earlier in the row-major word. -/\ndef hardinA229574RowMajor {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun i => f (finProdFinEquiv.symm i)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS indexing begins at $n=1$. In the recurrence the counts are regarded as integers.",
+      "id": "sequence-offset-and-integer-counts",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (hardinA229574Count n 4 : ℤ) =\n      6 * (hardinA229574Count (n - 1) 4 : ℤ) -\n        13 * (hardinA229574Count (n - 2) 4 : ℤ) +\n        12 * (hardinA229574Count (n - 3) 4 : ℤ) -\n        4 * (hardinA229574Count (n - 4) 4 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n>7$?\n\n$$a(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).$$",
+      "id": "full-recurrence-at-published-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (hardinA229574Count n 4 : ℤ) =\n      6 * (hardinA229574Count (n - 1) 4 : ℤ) -\n        13 * (hardinA229574Count (n - 2) 4 : ℤ) +\n        12 * (hardinA229574Count (n - 3) 4 : ℤ) -\n        4 * (hardinA229574Count (n - 4) 4 : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a56a9b0e9a17187bdaf4e46e78bb22132cdd35c2",
+  "reading": {
+    "en": {
+      "contribution": "The target records the empirical recurrence from A229574 at its published threshold. It counts canonical colourings, keeping the cells fixed and requiring exactly one monochromatic king bond.",
+      "credit": "R. H. Hardin is credited for OEIS A229574, dated 26 September 2013. Its first empirical formula is unsigned and undated. The complete formal recurrence is recorded by the TrureTuring contributors in HardinA229574.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "An exact recurrence computes the number of one-defect four-colour patterns on strips of fixed width from four earlier counts.",
+      "statement": "Let $a(n)$ count the colourings of a rectangle with $n$ rows and four columns by colours $0,1,2,3$ that have exactly one monochromatic bond and introduce colours in the order $0,1,2,3$ when the cells are read row by row, from left to right within each row. Does the following recurrence hold for every integer $n>7$?\n\n$$a(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).$$",
+      "title": "Hardin’s width-four one-defect king-grid recurrence (OEIS A229574)"
+    },
+    "zh": {
+      "contribution": "本题保留 A229574 经验递推的严格阈值。计数固定格点位置，按行主序规范化颜色，并要求恰有一条同色国王格边。",
+      "credit": "R. H. Hardin 署名于 2013 年 9 月 26 日的 OEIS A229574 条目。第一条经验公式无单独署名与日期。TrureTuring 贡献者在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 HardinA229574.result 中给出完整形式化递推。",
+      "motivation": "这条精确递推从前四项求出宽度为四的国王格单缺陷染色数。",
+      "statement": "用颜色 $0,1,2,3$ 给一个 $n$ 行、$4$ 列的矩形格染色。令 $a(n)$ 为恰有一条同色边，且按行从上到下、每行从左到右读格点时，颜色按 $0,1,2,3$ 的顺序首次出现的染色数。对每个整数 $n>7$，是否均有下列递推式？\n\n$$a(n)=6a(n-1)-13a(n-2)+12a(n-3)-4a(n-4).$$",
+      "title": "Hardin 的宽度为 4 的国王格单缺陷染色递推（OEIS A229574）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123045-FBBA-HardinA229574WidthFourOneDefectKingGridRecurrence",
+  "review_scope": {
+    "boundary_cases": "The first admitted n is eight, with minimum lag four. The free rectangle has no wraparound and the strict inequality excludes n = 7.",
+    "correspondence": {
+      "conclusion": "The fixed target asserts the integer equality a(n) = 6a(n−1) − 13a(n−2) + 12a(n−3) − 4a(n−4).",
+      "correspondence": "Fin n × Fin 4 represents the cells, the edge constructors enumerate the four unordered bond types, and the filter conjoins unique monochromatic bond and canonical first occurrence before taking the cardinality.",
+      "definitions": "A229574 NAME supplies the four-colour width-four array, four bond directions, one mistake and row-major colour order. OFFSET starts the height indexing at one.",
+      "hypotheses": "At each natural height above seven use a free rectangle of width four and consider maps to the four labels. Count precisely those with one same-colour bond and canonical first occurrences.",
+      "reviewer": "site-review--JKkznFRWVID1aI_yQZ0VvxiF9pl-sEAkemvhb2iS-g",
+      "scope": "The statement is the single width-four empirical recurrence recorded in FORMULA line one. Barker’s generating function and the other A229578 columns have separate source coordinates.",
+      "source_statement": "OEIS A229574 FORMULA line one gives the empirical recurrence with n > 7. A229578 column four repeats the same statement on the same sequence."
+    },
+    "dependencies": "The target uses Mathlib finite types, finProdFinEquiv, filtered cardinality, unique existence and integer casts. The separate solution citation is the pinned HardinA229574.result.",
+    "domains": "Admissible heights are natural n > 7, equivalent to the cited integer heights. Colours are Fin 4 and recurrence operations are performed in Int.",
+    "nonvacuity": "Height eight is admitted, and A229574 lists a(8) = 4120. Its examples and data document actual canonical counts, while the target ranges over all admitted heights.",
+    "preparer": "site-publication-a56a9b0e9a17187bdaf4e46e78bb22132cdd35c2",
+    "reviewer": "site-review--JKkznFRWVID1aI_yQZ0VvxiF9pl-sEAkemvhb2iS-g",
+    "source_sha256": "1aea4cbe103ececa238e0ac0535b5afcf9ae31e8302377ba92c9c2759999b946",
+    "target_digest": "347acfb8a86ca8efc1af9396a228fc779c6ed1d891cd0ac347321e5cb393fc76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229574, FORMULA, first line beginning “Empirical: a(n) = 6*a(n-1)”; NAME and OFFSET define the counted sequence.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited with OEIS A229574 and its counting sequence. The cited entry gives no separate byline or date for the empirical recurrence. TrureTuring contributors proved the exact recurrence via D5.S3.StatisticalMechanics.Potts.KingDefects.HardinA229574.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "a56a9b0e9a17187bdaf4e46e78bb22132cdd35c2",
+    "sha256": "1aea4cbe103ececa238e0ac0535b5afcf9ae31e8302377ba92c9c2759999b946"
+  },
+  "source_digest": "1aea4cbe103ececa238e0ac0535b5afcf9ae31e8302377ba92c9c2759999b946",
+  "sources": {
+    "README.md": {
+      "sha256": "1aea4cbe103ececa238e0ac0535b5afcf9ae31e8302377ba92c9c2759999b946"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A bond between neighbouring cells of a free rectangular king grid. -/\ninductive HardinA229574Edge (n k : ℕ)\n  | horizontal (i : Fin n) (j : Fin (k - 1))\n  | vertical (i : Fin (n - 1)) (j : Fin k)\n  | diagonal (i : Fin (n - 1)) (j : Fin (k - 1))\n  | antidiagonal (i : Fin (n - 1)) (j : Fin (k - 1))\n\ndef hardinA229574Lo {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val, by omega⟩\n\ndef hardinA229574Hi {n : ℕ} (i : Fin (n - 1)) : Fin n :=\n  ⟨i.val + 1, by omega⟩\n\ndef hardinA229574FirstCell {n k : ℕ} : HardinA229574Edge n k → Fin n × Fin k\n  | .horizontal i j => (i, hardinA229574Lo j)\n  | .vertical i j => (hardinA229574Lo i, j)\n  | .diagonal i j => (hardinA229574Lo i, hardinA229574Lo j)\n  | .antidiagonal i j => (hardinA229574Lo i, hardinA229574Hi j)\n\ndef hardinA229574SecondCell {n k : ℕ} : HardinA229574Edge n k → Fin n × Fin k\n  | .horizontal i j => (i, hardinA229574Hi j)\n  | .vertical i j => (hardinA229574Hi i, j)\n  | .diagonal i j => (hardinA229574Hi i, hardinA229574Hi j)\n  | .antidiagonal i j => (hardinA229574Hi i, hardinA229574Lo j)\n\ndef hardinA229574Mono {n k : ℕ} (f : Fin n × Fin k → Fin 4)\n    (e : HardinA229574Edge n k) : Prop :=\n  f (hardinA229574FirstCell e) = f (hardinA229574SecondCell e)\n\ndef hardinA229574OneDefect {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  ∃! e, hardinA229574Mono f e\n\n/-- Each smaller colour occurs earlier in the row-major word. -/\ndef hardinA229574RowMajor {n k : ℕ} (f : Fin n × Fin k → Fin 4) : Prop :=\n  let word : Fin (n * k) → Fin 4 := fun i => f (finProdFinEquiv.symm i)\n  ∀ i b, b < word i → ∃ j, j < i ∧ word j = b\n\nnoncomputable def hardinA229574Count (n k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter\n    (fun f : Fin n × Fin k → Fin 4 =>\n      hardinA229574OneDefect f ∧ hardinA229574RowMajor f)).card\n\n/-- OEIS A229574, FORMULA, the empirical recurrence at width four. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 7 < n →\n    (hardinA229574Count n 4 : ℤ) =\n      6 * (hardinA229574Count (n - 1) 4 : ℤ) -\n        13 * (hardinA229574Count (n - 2) 4 : ℤ) +\n        12 * (hardinA229574Count (n - 3) 4 : ℤ) -\n        4 * (hardinA229574Count (n - 4) 4 : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "347acfb8a86ca8efc1af9396a228fc779c6ed1d891cd0ac347321e5cb393fc76"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first tested height eight the target uses rectangles of heights eight through four, all with four columns.",
+      "clause": "grid-and-colour-domain",
+      "conclusion": "The cardinality of the filtered function space is the integer-valued recurrence’s underlying sequence term at each height.",
+      "definitions": "A colour is one of labels zero through three in Fin 4. A cell is specified by its row and column.",
+      "dependencies": "The function space and Finset.univ from Mathlib encode finite enumeration. The filter uses the separate defect and normality clauses.",
+      "hypotheses": "The count definition has a generic width parameter, and every occurrence in the proposition supplies exactly four.",
+      "nonvacuity": "For each such rectangle there is a finite, inhabited set of colour assignments before applying the two predicates.",
+      "quantifiers": "For any admitted height n, the target enumerates every map on the finite product of its n rows and four columns.",
+      "scope_and_credit": "Hardin’s A229574 NAME supplies the rectangular model. This clause concerns the named column rather than an arbitrary-width recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At outer edges the finite ranges exclude endpoints outside the rectangle. In a unit dimension the constructor ranges needing a step there are empty.",
+      "clause": "free-unordered-king-bonds",
+      "conclusion": "Each unordered neighbouring pair appears exactly once, since its orientation type and lower grid indices determine the constructor.",
+      "definitions": "Horizontal and vertical bonds change one coordinate by one. The two diagonal constructors use the two opposite corner pairs of a unit square.",
+      "dependencies": "The FirstCell and SecondCell definitions use Lo and Hi to give actual endpoint indices. The monochromatic predicate compares these endpoints.",
+      "hypotheses": "Only nonwrapping neighbours are used. The shifted endpoint is formed from an index of Fin (n - 1) or Fin (k - 1).",
+      "nonvacuity": "Width four and the admitted heights have horizontal and vertical bonds and both diagonals, so the edge type is inhabited.",
+      "quantifiers": "At every height and width the constructor indices range over all in-bounds horizontal, vertical and diagonal starts.",
+      "scope_and_credit": "A229574 NAME gives the four adjacency directions. Free boundaries describe the ordinary rectangular array and agree with the archived examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Assignments with zero or with two or more monochromatic bonds are excluded by the same predicate at all sizes.",
+      "clause": "unique-monochromatic-bond",
+      "conclusion": "The filter retains colourings with exactly one monochromatic edge, which realizes the source phrase “exactly one mistake.”",
+      "definitions": "The predicate hardinA229574Mono equates the colours assigned to the two endpoints of the chosen bond.",
+      "dependencies": "Unique existence uses the edge type and its canonical endpoint representation, so reverse orders do not add witnesses.",
+      "hypotheses": "A valid assignment has one such bond. The other bonds fail the equality by uniqueness.",
+      "nonvacuity": "The OEIS examples at height three exhibit counted assignments. Its data also lists the positive count 4120 at height eight.",
+      "quantifiers": "For each colouring the unique-existence quantifier ranges over all represented bonds of its rectangle.",
+      "scope_and_credit": "The unique-error convention is stated in A229574 NAME. Its use here supplies the recurrence’s counted object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of a nonempty grid must have label zero. When some labels are unused the labels that occur form an initial segment.",
+      "clause": "row-major-first-occurrences",
+      "conclusion": "Every colour-relabeling class has the canonical assignment obtained by renaming the used labels in order of first appearance.",
+      "definitions": "finProdFinEquiv gives the row-major indexing of the product. In the word each row is read from left to right.",
+      "dependencies": "The filter conjoins this predicate with OneDefect, so row-major normalization and uniqueness both enter the count.",
+      "hypotheses": "The predicate constrains only labels actually encountered. It has no surjectivity requirement and keeps every cell position fixed.",
+      "nonvacuity": "Renaming the labels of any one-defect colouring in order of first appearance preserves all endpoint equalities and satisfies the predicate.",
+      "quantifiers": "At every word position i and for each label b below its colour, an earlier position j with colour b must exist.",
+      "scope_and_credit": "The A229574 NAME records row-major 0..3 order. The dossier describes normalization with the cell positions kept distinct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height eight the lagged arguments are seven, six, five and four. No lag reaches zero or causes natural subtraction to truncate.",
+      "clause": "sequence-offset-and-integer-counts",
+      "conclusion": "The casts and the integer target equality preserve the ordinary signed arithmetic of the source formula.",
+      "definitions": "The offset 1,1 has first component one. The five counts are natural cardinalities cast to integers for the signed expression.",
+      "dependencies": "The finite count is total on natural heights. The cast to Int is applied to each count before the operations on the right-hand side.",
+      "hypotheses": "For a height at least eight all four earlier arguments are positive and in the part of the sequence indexed from one.",
+      "nonvacuity": "Height eight satisfies the guard, and the published data starts at height one and includes every needed initial argument.",
+      "quantifiers": "The offset concerns the sequence’s height index. Inside the recurrence every natural height above seven is included.",
+      "scope_and_credit": "A229574 OFFSET fixes the start of the displayed sequence. FORMULA line one supplies the strict threshold and the signed recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included instance is n = 8 and the smallest lag is four. Heights n ≤ 7 are outside the stated recurrence domain.",
+      "clause": "full-recurrence-at-published-threshold",
+      "conclusion": "The target asserts the equality with a(n) on the left and lag coefficients +6, −13, +12 and −4 in that order.",
+      "definitions": "Each a(m) is the canonical one-defect width-four count at height m, taken in the integer ring in this equation.",
+      "dependencies": "A229578 column four is the same count and equality by the explicit cross-reference. The registered result uses the same height guard and casts.",
+      "hypotheses": "The only guard on the universal height is strict inequality. Width, bond convention and colour order are part of the sequence definition.",
+      "nonvacuity": "There are infinitely many admitted heights. The values in the entry at heights four through eight give the first concrete instance.",
+      "quantifiers": "The original empirical formula ranges over every integer height n > 7. Exactly those heights are represented by the natural n with 7 < n.",
+      "scope_and_credit": "The first FORMULA line is empirical, unsigned and undated. The TrureTuring contributors receive credit for the complete Lean proof at the pinned revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a31ad216b810699408cbdf5fabdf1ac702a92a2203ca83dc4acb5d1612b09cee",
+  "repository": "lean4human/L4H-20261210-123045-FBBA-HardinA229574WidthFourOneDefectKingGridRecurrence",
+  "reviewer_operation": "site-review--JKkznFRWVID1aI_yQZ0VvxiF9pl-sEAkemvhb2iS-g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full archived A229574 entry against the frozen manuscript and target, including NAME, OFFSET, FORMULA, examples and the column-four cross-reference. The clauses cover the cell and colour domains, free unordered king bonds, the single error, row-major normalization, sequence offset, signed arithmetic, strict universal threshold and complete four-lag equality. The parallel A229578 line confirms the identical proposition. The generating function has its own byline and formula, and the remaining columns concern different widths.",
+  "source_digest": "1aea4cbe103ececa238e0ac0535b5afcf9ae31e8302377ba92c9c2759999b946",
+  "target_id": "proposition"
+}
